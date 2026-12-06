@@ -2,6 +2,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("login-form");
     const registerForm = document.getElementById("register-form");
     const errorBox = document.getElementById("auth-error");
+    const togglePwBtn = document.getElementById("toggle-pw-btn");
+    const pwInput = document.getElementById("password");
+
+    if (togglePwBtn && pwInput) {
+        togglePwBtn.addEventListener("click", () => {
+            const isHidden = pwInput.type === "password";
+            pwInput.type = isHidden ? "text" : "password";
+            togglePwBtn.textContent = isHidden ? "🙈" : "👁️";
+        });
+    }
 
     if (loginForm) {
         loginForm.addEventListener("submit", async (e) => {

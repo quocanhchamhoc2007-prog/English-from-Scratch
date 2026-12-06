@@ -72,11 +72,11 @@ async def seed_core_data() -> None:
         if not topic_exists:
             seed_sql_path = ROOT_DIR / "database" / "seed.sql"
             if seed_sql_path.exists():
-                sql_text = seed_sql_path.read_text(encoding="utf-8")
-                # Execute individual INSERT statements after skipping USE / SET lines
-                for stmt in sql_text.split(";\n"):
-                    clean = stmt.strip()
-                    if not clean or clean.startswith("--") or clean.upper().startswith("USE ") or clean.upper().startswith("SET "):
+                sql_text = seed_sql_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+                for raw_stmt in sql_text.split(";\n"):
+                    lines = [ln for ln in raw_stmt.splitlines() if not ln.strip().startswith("--")]
+                    clean = "\n".join(lines).strip()
+                    if not clean or clean.upper().startswith("USE ") or clean.upper().startswith("SET "):
                         continue
                     if clean.upper().startswith("INSERT INTO"):
                         await db.execute(text(clean))

@@ -2,22 +2,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     const user = await initAppShell("profile");
     if (!user) return;
 
-    document.getElementById("profile-logout-btn").addEventListener("click", logoutUser);
+    const logoutBtn = document.getElementById("profile-logout-btn");
+    if (logoutBtn) logoutBtn.addEventListener("click", logoutUser);
 
     const root = document.getElementById("profile-root");
     const isOnboarding = new URLSearchParams(window.location.search).get("onboarding") === "1" || !user.onboarding_completed;
 
     async function loadProfile() {
         try {
-            const [profileData, stats, mascots, shopItems, placement] = await Promise.all([
+            const [profileData, stats, mascots, progressData, placement] = await Promise.all([
                 API.get("/users/me"),
                 API.get("/users/me/statistics"),
                 API.get("/mascots"),
-                API.get("/mascots/items"),
+                API.get("/dashboard/progress"),
                 API.get("/users/me/placement-test"),
             ]);
             const u = profileData.user;
             const g = profileData.learning_goal;
+            const unlockedBadges = (progressData.achievements || []).filter((a) => a.unlocked);
 
             const onboardingBanner = isOnboarding
                 ? `<div class="alert alert-warning">👋 Chào mừng bạn mới! Hãy chọn 1 linh vật đồng hành và thiết lập mục tiêu học tập (hoặc làm bài kiểm tra xếp lớp) để bắt đầu.</div>`
@@ -33,28 +35,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <button type="button" class="btn btn-sm ${u.mascot_id === m.id ? "btn-success" : "btn-primary"} select-mascot-btn" data-id="${m.id}">
                         ${u.mascot_id === m.id ? "✓ Đang chọn" : "Chọn linh vật"}
                     </button>
-                </div>`
-                )
-                .join("");
-
-            const shopHtml = shopItems
-                .map(
-                    (it) => `
-                <div class="card-white" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-                    <div style="display:flex;gap:12px;align-items:center;">
-                        <img src="${escapeHtml(it.image_url)}" alt="${escapeHtml(it.name)}" width="56" height="56">
-                        <div>
-                            <div style="font-weight:700;">${escapeHtml(it.name)}</div>
-                            <span class="badge badge-blue">${escapeHtml(it.item_type)}</span>
-                            <span class="badge badge-reward">${it.price_xp} XP</span>
-                        </div>
-                    </div>
-                    <p class="text-muted" style="font-size:0.86rem;margin:0;">${escapeHtml(it.description)}</p>
-                    ${
-                        it.owned
-                            ? `<button type="button" class="btn btn-sm ${it.is_equipped ? "btn-success" : "btn-outline"} equip-item-btn" data-id="${it.id}">${it.is_equipped ? "✓ Đang trang bị (Tháo)" : "Trang bị"}</button>`
-                            : `<button type="button" class="btn btn-sm btn-primary buy-item-btn" data-id="${it.id}" ${u.total_xp < it.price_xp ? "disabled" : ""}>${u.total_xp < it.price_xp ? `Thiếu XP (${it.price_xp} XP)` : `Mở khóa (${it.price_xp} XP)`}</button>`
-                    }
                 </div>`
                 )
                 .join("");
@@ -82,17 +62,20 @@ document.addEventListener("DOMContentLoaded", async () => {
                 ${onboardingBanner}
                 <div class="grid-2" style="margin-bottom:22px;">
                     <div class="card">
-                        <h2 style="margin-bottom:12px;">Thông tin tài khoản</h2>
+                        <h2 style="margin-bottom:12px;">Thông tin cá nhân</h2>
                         <p><strong>Username:</strong> ${escapeHtml(u.username)}</p>
                         <p><strong>Email:</strong> ${escapeHtml(u.email)}</p>
                         <p><strong>Cấp độ:</strong> <span class="badge badge-blue">${escapeHtml(u.current_level)}</span></p>
                         <p><strong>Tổng XP:</strong> <span class="badge badge-reward">${u.total_xp} XP</span> • <strong>Streak:</strong> ${u.current_streak} ngày (Kỷ lục: ${u.longest_streak})</p>
-                        <p><strong>Thống kê:</strong> ${stats.completed_lessons} bài học • ${stats.learned_vocabularies} từ vựng • ${stats.total_study_minutes} phút</p>
-                        <p class="text-muted"><small>Ngày tham gia: ${new Date(u.created_at).toLocaleDateString("vi-VN")}</small></p>
+                        <p><strong>Lịch sử học:</strong> ${stats.completed_lessons} bài học • ${stats.learned_vocabularies} từ vựng • ${stats.total_study_minutes} phút</p>
+                        <p><strong>Huy hiệu đạt được:</strong> ${unlockedBadges.length ? unlockedBadges.map((b) => `<span class="badge badge-success">🏅 ${escapeHtml(b.title)}</span>`).join(" ") : '<span class="text-muted">Chưa mở khóa huy hiệu</span>'}</p>
+                        <div style="margin-top:12px;">
+                            <a href="/pages/mascot-shop.html" class="btn btn-sm btn-secondary">🛍️ Vào Cửa hàng Linh vật (${u.total_xp} XP)</a>
+                        </div>
                     </div>
 
                     <div class="card">
-                        <h2 style="margin-bottom:12px;">Cập nhật hồ sơ & Mục tiêu ngày</h2>
+                        <h2 style="margin-bottom:12px;">Chỉnh sửa thông tin & Mục tiêu ngày</h2>
                         <form id="profile-update-form">
                             <div class="form-group">
                                 <label class="form-label">Username</label>
@@ -116,14 +99,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <div class="card" style="margin-bottom:22px;">
                     <h2 style="margin-bottom:12px;">Chọn Linh vật đồng hành</h2>
                     <div class="grid-3">${mascotsHtml}</div>
-                </div>
-
-                <div class="card" style="margin-bottom:22px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                        <h2 style="margin:0;">🛍️ Cửa hàng Trang phục & Phụ kiện Linh vật</h2>
-                        <span class="badge badge-reward">XP khả dụng: ${u.total_xp} XP</span>
-                    </div>
-                    <div class="grid-3">${shopHtml}</div>
                 </div>
 
                 <div class="grid-2">
@@ -176,31 +151,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                         window.location.href = "/pages/dashboard.html";
                         return;
                     }
-                    await loadProfile();
-                } catch (err) {
-                    showToast(err.message, "error");
-                }
-            });
-        });
-
-        document.querySelectorAll(".buy-item-btn").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-                try {
-                    const res = await API.post(`/mascots/items/${btn.dataset.id}/purchase`);
-                    document.getElementById("hdr-xp").textContent = res.remaining_xp;
-                    showToast(res.message, "success");
-                    await loadProfile();
-                } catch (err) {
-                    showToast(err.message, "error");
-                }
-            });
-        });
-
-        document.querySelectorAll(".equip-item-btn").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-                try {
-                    const res = await API.post(`/mascots/items/${btn.dataset.id}/equip`);
-                    showToast(res.message, "success");
                     await loadProfile();
                 } catch (err) {
                     showToast(err.message, "error");

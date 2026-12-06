@@ -97,6 +97,26 @@ async def test_dashboard_daily_review_and_frontend_serving(client, learner_heade
     assert audio_res.headers["content-type"].startswith("audio/wav")
 
     # Frontend pages served cleanly
-    for page in ["/", "/login.html", "/register.html", "/pages/dashboard.html", "/pages/admin.html"]:
+    for page in [
+        "/",
+        "/login.html",
+        "/register.html",
+        "/pages/dashboard.html",
+        "/pages/learning-path.html",
+        "/pages/lesson.html",
+        "/pages/vocabulary.html",
+        "/pages/listening.html",
+        "/pages/speaking.html",
+        "/pages/writing.html",
+        "/pages/review.html",
+        "/pages/flashcard.html",
+        "/pages/speed-match.html",
+        "/pages/ai-dictionary.html",
+        "/pages/community.html",
+        "/pages/leaderboard.html",
+        "/pages/profile.html",
+        "/pages/mascot-shop.html",
+        "/pages/admin.html",
+    ]:
         resp = await client.get(page)
         assert resp.status_code == 200

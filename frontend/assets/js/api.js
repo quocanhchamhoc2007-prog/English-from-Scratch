@@ -79,10 +79,16 @@ const API = {
         const data = contentType.includes("application/json") ? await resp.json() : await resp.text();
 
         if (!resp.ok) {
-            const msg =
+            let msg =
                 (data && data.error && data.error.message) ||
                 (data && data.detail) ||
                 `Lỗi máy chủ (${resp.status})`;
+            if (data && data.error && Array.isArray(data.error.details) && data.error.details.length) {
+                const detailText = data.error.details
+                    .map((d) => `${d.field ? d.field.replace("body.", "") + ": " : ""}${d.message}`)
+                    .join("; ");
+                msg = `${msg} (${detailText})`;
+            }
             const err = new Error(msg);
             err.status = resp.status;
             err.payload = data;

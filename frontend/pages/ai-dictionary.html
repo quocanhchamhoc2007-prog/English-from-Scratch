@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ điển AI Gemini – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css?v=4">
+    <link rel="stylesheet" href="/assets/css/reset.css?v=4">
+    <link rel="stylesheet" href="/assets/css/typography.css?v=4">
+    <link rel="stylesheet" href="/assets/css/base.css?v=4">
+    <link rel="stylesheet" href="/assets/css/layout.css?v=4">
+    <link rel="stylesheet" href="/assets/css/header.css?v=4">
+    <link rel="stylesheet" href="/assets/css/sidebar.css?v=4">
+    <link rel="stylesheet" href="/assets/css/components.css?v=4">
+    <link rel="stylesheet" href="/assets/css/responsive.css?v=4">
+</head>
+<body>
+    <header id="app-header" class="app-header"></header>
+    <div class="app-body">
+        <aside id="app-sidebar" class="app-sidebar"></aside>
+        <main class="app-main">
+            <div class="page-header">
+                <h1 class="page-title">🤖 Từ điển AI Thông minh (Gemini)</h1>
+            </div>
+
+            <div class="card" style="max-width:780px;margin-bottom:20px;">
+                <form id="page-dict-form">
+                    <div class="form-group">
+                        <label class="form-label" for="page-dict-query">Nhập từ vựng, cụm từ hoặc câu cần tra cứu (Anh hoặc Việt)</label>
+                        <input type="text" id="page-dict-query" class="form-control" placeholder="Ví dụ: collaborate, xin chào, break the ice..." required>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                        <select id="page-dict-dir" class="form-control" style="max-width:240px;">
+                            <option value="auto">Tự động nhận diện (Anh ↔ Việt)</option>
+                            <option value="en_to_vi">Anh → Việt</option>
+                            <option value="vi_to_en">Việt → Anh</option>
+                        </select>
+                        <button type="submit" id="page-dict-submit" class="btn btn-primary">Tra cứu ngay</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="page-dict-result" style="max-width:780px;"></div>
+        </main>
+    </div>
+
+    <script src="/assets/js/api.js?v=4"></script>
+    <script src="/assets/js/header.js?v=4"></script>
+    <script src="/assets/js/sidebar.js?v=4"></script>
+    <script src="/assets/js/navigation.js?v=4"></script>
+    <script src="/assets/js/common.js?v=4"></script>
+    <script src="/assets/js/ai-dictionary.js"></script>
+</body>
+</html>

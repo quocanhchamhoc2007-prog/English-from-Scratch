@@ -4,11 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập – English AI Platform</title>
-    <link rel="stylesheet" href="/assets/css/variables.css">
-    <link rel="stylesheet" href="/assets/css/base.css">
-    <link rel="stylesheet" href="/assets/css/layout.css">
-    <link rel="stylesheet" href="/assets/css/components.css">
-    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/variables.css?v=4">
+    <link rel="stylesheet" href="/assets/css/reset.css?v=4">
+    <link rel="stylesheet" href="/assets/css/typography.css?v=4">
+    <link rel="stylesheet" href="/assets/css/base.css?v=4">
+    <link rel="stylesheet" href="/assets/css/layout.css?v=4">
+    <link rel="stylesheet" href="/assets/css/header.css?v=4">
+    <link rel="stylesheet" href="/assets/css/sidebar.css?v=4">
+    <link rel="stylesheet" href="/assets/css/components.css?v=4">
+    <link rel="stylesheet" href="/assets/css/responsive.css?v=4">
 </head>
 <body>
     <div class="auth-wrapper">
@@ -31,7 +35,10 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="password">Mật khẩu</label>
-                    <input type="password" id="password" class="form-control" placeholder="Nhập mật khẩu" required>
+                    <div style="display:flex;gap:8px;">
+                        <input type="password" id="password" class="form-control" placeholder="Nhập mật khẩu" required>
+                        <button type="button" id="toggle-pw-btn" class="btn btn-outline btn-sm" aria-label="Hiển thị hoặc ẩn mật khẩu">👁️</button>
+                    </div>
                 </div>
                 <button type="submit" id="login-submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
             </form>
@@ -42,7 +49,7 @@
         </div>
     </div>
 
-    <script src="/assets/js/api.js"></script>
-    <script src="/assets/js/auth.js"></script>
+    <script src="/assets/js/api.js?v=4"></script>
+    <script src="/assets/js/auth.js?v=4"></script>
 </body>
 </html>
