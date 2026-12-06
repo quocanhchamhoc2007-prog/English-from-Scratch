@@ -1,0 +1,111 @@
+/* Responsive breakpoints: 1440px, 1024px, 768px, 430px, 390px, 375px, 320px */
+
+@media (max-width: 1024px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .app-main {
+        padding: 20px 18px 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle-btn {
+        display: inline-flex;
+    }
+
+    .app-sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+        background: #FFFFFF;
+        z-index: 1100;
+        padding-bottom: 24px;
+    }
+
+    .app-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .app-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 16px 14px 110px;
+    }
+
+    .mascot-corner {
+        display: none;
+    }
+
+    .grid-2, .grid-3, .grid-4, .match-board {
+        grid-template-columns: 1fr;
+    }
+
+    .header-pill.hide-sm {
+        display: none;
+    }
+}
+
+@media (max-width: 430px) {
+    .app-header {
+        padding: 0 12px;
+    }
+
+    .brand-text {
+        font-size: 0.92rem;
+    }
+
+    .header-pill {
+        padding: 4px 9px;
+        font-size: 0.78rem;
+    }
+
+    .page-title {
+        font-size: 1.32rem;
+    }
+
+    .card, .card-white {
+        padding: 16px 14px;
+    }
+
+    .ai-widget-fab {
+        right: 12px;
+        bottom: 12px;
+        min-height: 44px;
+        padding: 0 14px;
+        font-size: 0.84rem;
+    }
+
+    .ai-widget-panel {
+        right: 10px;
+        left: 10px;
+        width: auto;
+        bottom: 66px;
+        max-height: 68vh;
+    }
+
+    .letter-slot {
+        width: 38px;
+        height: 44px;
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .brand-text {
+        display: none;
+    }
+
+    .btn {
+        padding: 9px 12px;
+        font-size: 0.88rem;
+    }
+
+    .letter-slot {
+        width: 32px;
+        height: 40px;
+        font-size: 0.95rem;
+    }
+}

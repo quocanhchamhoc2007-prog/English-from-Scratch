@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Game Speed Match – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <header id="app-header" class="app-header"></header>
+    <div class="app-body">
+        <aside id="app-sidebar" class="app-sidebar"></aside>
+        <main class="app-main">
+            <div class="page-header">
+                <h1 class="page-title">⚡ Mini Game Speed Match</h1>
+                <button type="button" id="sm-restart-btn" class="btn btn-primary btn-sm">🔄 Chơi ván mới</button>
+            </div>
+
+            <div class="card" style="margin-bottom:22px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                    <div>Chọn 1 từ tiếng Anh ở cột trái, sau đó chọn nghĩa tiếng Việt tương ứng ở cột phải.</div>
+                    <div style="display:flex;gap:10px;">
+                        <span class="badge badge-blue">⏱️ <span id="sm-timer">0.0</span>s</span>
+                        <span class="badge badge-success">Đã nối: <span id="sm-matched-count">0</span>/<span id="sm-total-count">0</span></span>
+                    </div>
+                </div>
+                <div id="sm-board" class="match-board">
+                    <div class="loading-box"><div class="spinner"></div>Đang tạo ván chơi...</div>
+                </div>
+                <div id="sm-result" style="margin-top:16px;"></div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom:12px;">🏆 Bảng kỷ lục Speed Match</h2>
+                <div id="sm-leaderboard"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/games.js"></script>
+</body>
+</html>

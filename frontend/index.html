@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English AI Platform – Học tiếng Anh giao tiếp cho người mất gốc</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <header class="app-header">
+        <a href="/index.html" class="brand-logo">
+            <span class="brand-badge">EN</span>
+            <span>English AI Platform</span>
+        </a>
+        <div class="header-stats">
+            <a href="/login.html" class="btn btn-sm btn-outline" style="min-height:38px;color:#fff;border-color:rgba(255,255,255,0.35);background:transparent;">Đăng nhập</a>
+            <a href="/register.html" class="btn btn-sm btn-primary" style="min-height:38px;">Bắt đầu miễn phí</a>
+        </div>
+    </header>
+
+    <main style="padding-top:var(--header-height);">
+        <section style="background:linear-gradient(135deg, #0A2540 0%, #0F4C81 100%);color:#fff;padding:56px 20px;">
+            <div style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center;">
+                <div>
+                    <span class="badge badge-reward" style="margin-bottom:12px;">🚀 Lộ trình A1 → A2 → B1 → B2 tích hợp Gemini AI</span>
+                    <h1 style="font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.2;margin-bottom:14px;">Học tiếng Anh giao tiếp từ con số 0 cùng AI & Linh vật</h1>
+                    <p style="color:#D7E4F2;font-size:1.05rem;margin-bottom:24px;">
+                        Phát triển trọn vẹn 4 kỹ năng Listening, Speaking, Reading, Writing, học từ vựng qua âm thanh & trò chơi tương tác, nhận phản hồi chi tiết bằng tiếng Việt từ Gemini AI.
+                    </p>
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                        <a href="/register.html" class="btn btn-primary">Đăng ký học ngay</a>
+                        <a href="/login.html" class="btn btn-outline">Tôi đã có tài khoản</a>
+                    </div>
+                </div>
+                <div class="card-white" style="color:var(--text-primary);">
+                    <h3 style="color:var(--primary-dark);margin-bottom:14px;">3 Linh vật đồng hành cùng bạn</h3>
+                    <div class="grid-3" style="gap:10px;text-align:center;">
+                        <div style="padding:10px;background:var(--bg-card);border-radius:12px;">
+                            <img src="/assets/images/mascots/wise_owl.svg" alt="Cú Thông Thái" width="64" height="64">
+                            <div style="font-weight:700;font-size:0.88rem;margin-top:6px;">Cú Thông Thái</div>
+                        </div>
+                        <div style="padding:10px;background:var(--bg-card);border-radius:12px;">
+                            <img src="/assets/images/mascots/swift_fox.svg" alt="Cáo Nhanh Nhẹn" width="64" height="64">
+                            <div style="font-weight:700;font-size:0.88rem;margin-top:6px;">Cáo Nhanh Nhẹn</div>
+                        </div>
+                        <div style="padding:10px;background:var(--bg-card);border-radius:12px;">
+                            <img src="/assets/images/mascots/steady_bear.svg" alt="Gấu Kiên Trì" width="64" height="64">
+                            <div style="font-weight:700;font-size:0.88rem;margin-top:6px;">Gấu Kiên Trì</div>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size:0.88rem;margin:12px 0 0;">
+                        Tích lũy XP, giữ chuỗi Streak mỗi ngày và mở khóa phụ kiện cho linh vật của riêng bạn!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section style="max-width:1120px;margin:40px auto;padding:0 20px;">
+            <h2 style="text-align:center;color:var(--primary-dark);margin-bottom:24px;">Tính năng cốt lõi của nền tảng</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🗺️ Lộ trình A1 → B2 bài bản</h3>
+                    <p class="text-muted">40 chủ đề thực tế từ Chào hỏi, Gia đình đến Phỏng vấn, Thuyết trình & Đàm phán kinh doanh.</p>
+                </div>
+                <div class="card">
+                    <h3>🎙️ AI Speaking & Writing</h3>
+                    <p class="text-muted">Luyện nói qua Web Speech API và viết câu giao tiếp, được Gemini AI sửa lỗi và giải thích tiếng Việt.</p>
+                </div>
+                <div class="card">
+                    <h3>🔁 Spaced Repetition & Mini-Game</h3>
+                    <p class="text-muted">Nghe điền chữ cái, Flashcard 3D, Daily Review thông minh (1–30 ngày) và Speed Match đua bảng xếp hạng.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/assets/js/api.js"></script>
+    <script>
+        if (API.getAccessToken()) {
+            const heroCtas = document.querySelectorAll('a[href="/login.html"], a[href="/register.html"]');
+            if (heroCtas.length) {
+                heroCtas[0].href = "/pages/dashboard.html";
+                heroCtas[0].textContent = "Vào Dashboard học tập";
+            }
+        }
+    </script>
+</body>
+</html>

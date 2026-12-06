@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div style="text-align:center;margin-bottom:20px;">
+                <a href="/index.html" class="brand-logo" style="justify-content:center;color:var(--primary-dark);font-size:1.2rem;">
+                    <span class="brand-badge">EN</span>
+                    <span>English AI Platform</span>
+                </a>
+                <h1 style="font-size:1.45rem;margin:14px 0 4px;color:var(--primary-dark);">Chào mừng trở lại!</h1>
+                <p class="text-muted" style="font-size:0.92rem;">Đăng nhập để giữ chuỗi Streak hôm nay</p>
+            </div>
+
+            <div id="auth-error" class="alert alert-error hidden"></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="identifier">Username hoặc Email</label>
+                    <input type="text" id="identifier" class="form-control" placeholder="Nhập username hoặc email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Mật khẩu</label>
+                    <input type="password" id="password" class="form-control" placeholder="Nhập mật khẩu" required>
+                </div>
+                <button type="submit" id="login-submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+            </form>
+
+            <p style="text-align:center;margin:18px 0 0;font-size:0.92rem;">
+                Chưa có tài khoản? <a href="/register.html"><strong>Đăng ký ngay</strong></a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng xếp hạng – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <header id="app-header" class="app-header"></header>
+    <div class="app-body">
+        <aside id="app-sidebar" class="app-sidebar"></aside>
+        <main class="app-main">
+            <div class="page-header">
+                <h1 class="page-title">🏆 Bảng xếp hạng</h1>
+                <select id="lb-period" class="form-control" style="width:180px;">
+                    <option value="all">Toàn thời gian</option>
+                    <option value="month">Tháng này (30 ngày)</option>
+                    <option value="week">Tuần này (7 ngày)</option>
+                </select>
+            </div>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active" id="tab-xp">⭐ Top XP</button>
+                <button type="button" class="tab-btn" id="tab-streak">🔥 Top Streak</button>
+            </div>
+
+            <div id="lb-my-rank" style="margin-bottom:16px;"></div>
+            <div id="lb-table-root" class="card-white">
+                <div class="loading-box"><div class="spinner"></div>Đang tải bảng xếp hạng...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/leaderboard.js"></script>
+</body>
+</html>

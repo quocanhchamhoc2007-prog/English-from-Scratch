@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cộng đồng – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <header id="app-header" class="app-header"></header>
+    <div class="app-body">
+        <aside id="app-sidebar" class="app-sidebar"></aside>
+        <main class="app-main">
+            <div class="page-header">
+                <h1 class="page-title">💬 Cộng đồng hỏi đáp</h1>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+                <h3 style="margin-bottom:10px;">Tạo bài viết mới</h3>
+                <form id="forum-create-form">
+                    <div class="grid-2" style="gap:12px;">
+                        <div class="form-group">
+                            <input type="text" id="post-title" class="form-control" placeholder="Tiêu đề câu hỏi / chia sẻ..." minlength="3" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="post-level" class="form-control">
+                                <option value="GENERAL">GENERAL</option>
+                                <option value="A1">A1</option>
+                                <option value="A2">A2</option>
+                                <option value="B1">B1</option>
+                                <option value="B2">B2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="post-content" class="form-control" rows="3" placeholder="Nội dung câu hỏi hoặc kinh nghiệm học tập..." minlength="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Đăng bài viết</button>
+                </form>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+                <input type="text" id="forum-search" class="form-control" style="max-width:300px;" placeholder="Tìm kiếm bài viết...">
+                <select id="forum-filter-level" class="form-control" style="width:160px;">
+                    <option value="ALL">Tất cả cấp độ</option>
+                    <option value="GENERAL">GENERAL</option>
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                </select>
+                <button type="button" id="forum-search-btn" class="btn btn-secondary btn-sm">Lọc</button>
+            </div>
+
+            <div id="forum-posts-list" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="loading-box"><div class="spinner"></div>Đang tải bài viết...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/forum.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard 3D – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <header id="app-header" class="app-header"></header>
+    <div class="app-body">
+        <aside id="app-sidebar" class="app-sidebar"></aside>
+        <main class="app-main">
+            <div class="page-header">
+                <h1 class="page-title">🃏 Flashcard 3D Thông minh</h1>
+                <select id="fc-mode-select" class="form-control" style="width:240px;">
+                    <option value="all">Tất cả từ vựng</option>
+                    <option value="review">Chỉ các từ chưa thuộc</option>
+                </select>
+            </div>
+            <div id="flashcard-root">
+                <div class="loading-box"><div class="spinner"></div>Đang tải bộ Flashcard...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/flashcard.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Nói AI – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <header id="app-header" class="app-header"></header>
+    <div class="app-body">
+        <aside id="app-sidebar" class="app-sidebar"></aside>
+        <main class="app-main">
+            <div class="page-header">
+                <h1 class="page-title">🎙️ Luyện Nói & Hội thoại AI</h1>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h2 style="margin-bottom:8px;">Luyện đọc & Trả lời câu mẫu</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="speak-expected">Câu mẫu hoặc tình huống</label>
+                        <input type="text" id="speak-expected" class="form-control" value="Good morning! Nice to meet you today.">
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                        <button type="button" id="speak-play-sample" class="btn btn-sm btn-outline">🔊 Nghe mẫu (1.0x)</button>
+                        <button type="button" id="speak-play-slow" class="btn btn-sm btn-outline">🐢 Nghe chậm (0.6x)</button>
+                        <button type="button" id="speak-record-btn" class="btn btn-sm btn-primary">🎙️ Bắt đầu nói</button>
+                    </div>
+                    <div id="speech-support-note" class="text-muted" style="font-size:0.85rem;margin-bottom:10px;"></div>
+                    <div class="form-group">
+                        <label class="form-label" for="speak-recognized">Nội dung nhận diện (hoặc nhập tay nếu thiết bị không có mic)</label>
+                        <textarea id="speak-recognized" class="form-control" rows="3" placeholder="Nhấn 'Bắt đầu nói' hoặc gõ câu bạn vừa đọc..."></textarea>
+                    </div>
+                    <button type="button" id="speak-eval-btn" class="btn btn-secondary">🤖 Phân tích bài nói với Gemini</button>
+                    <div id="speak-eval-result" style="margin-top:14px;"></div>
+                </div>
+
+                <div class="card">
+                    <h2 style="margin-bottom:8px;">💬 Luyện hội thoại theo tình huống (AI Roleplay)</h2>
+                    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                        <input type="text" id="conv-scenario" class="form-control" style="flex:1;" value="Ordering coffee at a cafe" placeholder="Tình huống giao tiếp...">
+                        <select id="conv-level" class="form-control" style="width:100px;">
+                            <option value="A1">A1</option>
+                            <option value="A2">A2</option>
+                            <option value="B1">B1</option>
+                            <option value="B2">B2</option>
+                        </select>
+                    </div>
+                    <div id="conv-history" class="card-white" style="min-height:190px;max-height:280px;overflow-y:auto;margin-bottom:10px;">
+                        <p class="text-muted">Hãy gửi câu chào tiếng Anh để bắt đầu hội thoại với AI!</p>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="conv-input" class="form-control" placeholder="Nhập hoặc nói câu của bạn bằng tiếng Anh...">
+                        <button type="button" id="conv-send-btn" class="btn btn-primary">Gửi</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/speaking.js"></script>
+</body>
+</html>

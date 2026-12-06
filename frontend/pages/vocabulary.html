@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ vựng & Nghe điền chữ – English AI Platform</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+    <header id="app-header" class="app-header"></header>
+    <div class="app-body">
+        <aside id="app-sidebar" class="app-sidebar"></aside>
+        <main class="app-main">
+            <div class="page-header">
+                <h1 class="page-title">🔤 Học từ vựng & Nghe điền chữ</h1>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <select id="vocab-topic-filter" class="form-control" style="width:240px;">
+                        <option value="">Tất cả chủ đề</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h2 style="margin-bottom:4px;">🎧 Thử thách Nghe & Điền chữ cái</h2>
+                        <p class="text-muted" style="margin:0;">Nghe phát âm tiếng Anh và điền các chữ cái còn thiếu (hỗ trợ dấu cách & gạch nối).</p>
+                    </div>
+                    <button type="button" id="next-challenge-btn" class="btn btn-secondary btn-sm">Từ tiếp theo →</button>
+                </div>
+                <div id="listen-fill-box" style="margin-top:16px;"></div>
+            </div>
+
+            <h2 style="font-size:1.2rem;margin-bottom:12px;">Kho từ vựng chi tiết</h2>
+            <div id="vocab-list-grid" class="vocab-grid">
+                <div class="loading-box"><div class="spinner"></div>Đang tải từ vựng...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/vocabulary.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+:root {
+    --bg-main: #FFFFFF;
+    --bg-card: #F4F7FA;
+
+    --primary-dark: #0A2540;
+    --primary-blue: #0F4C81;
+
+    --accent-red: #E63946;
+
+    --status-success: #2A9D8F;
+    --status-error: #E63946;
+    --status-reward: #F4A261;
+
+    --text-primary: #172B4D;
+    --text-secondary: #667085;
+
+    --border-color: #E4EAF0;
+
+    --shadow-card: 0 4px 16px rgba(10, 37, 64, 0.08);
+    --shadow-hover: 0 8px 24px rgba(10, 37, 64, 0.12);
+
+    --radius-card: 16px;
+    --radius-button: 10px;
+
+    --sidebar-width: 260px;
+    --header-height: 68px;
+}
